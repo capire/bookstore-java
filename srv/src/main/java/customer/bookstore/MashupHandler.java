@@ -22,7 +22,7 @@ import cds.gen.catalogservice.SubmitOrderContext;
 import cds.gen.ordersservice.OrderChanged;
 import cds.gen.ordersservice.OrderChangedContext;
 import cds.gen.ordersservice.Orders;
-import cds.gen.ordersservice.OrdersNoDraft_;
+import cds.gen.ordersservice.Orders_;
 import cds.gen.ordersservice.OrdersService;
 import cds.gen.ordersservice.OrdersService_;
 import cds.gen.reviewsservice.AverageRatingsChanged;
@@ -79,9 +79,10 @@ public class MashupHandler implements EventHandler {
     order.setBuyer(context.getUserInfo().getName());
     order.setCurrencyCode(bookDetails.getCurrencyCode());
     order.setItems(List.of(item));
+    order.setIsActiveEntity(true);
 
     OrdersService outboxed = outboxService.outboxed(ordersService);
-    outboxed.run(Insert.into(OrdersNoDraft_.CDS_NAME).entry(order));
+    outboxed.run(Insert.into(Orders_.CDS_NAME).entry(order));
   }
 
   @On(service = OrdersService_.CDS_NAME)
